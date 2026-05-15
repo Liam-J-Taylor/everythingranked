@@ -1,25 +1,43 @@
-html = """ 
-<!-- All html is written via the DataReader.py file -->
+html = """
+<!DOCTYPE html>
 <html>
-    <h1 style="text-align: center;">Everything Ranked</h1>
+<head>
+    <meta charset="UTF-8">
+    <title>Everything Ranked</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <h1>Everything Ranked</h1>
+
 """
 
 file_path = "data.txt"
 
-with open(file_path, 'r') as file:
+with open(file_path, "r") as file:
     n = 0
 
     for line in file:
         n += 1
-        line = line.strip()   # removes \n
+        line = line.strip()
 
-        html += f"<h2>{n}. {line}</h2><br>"
+        html += f'''
+        <div class="list-item">
+            <h2>
+                <span class="rank-number">{n}.</span>
+                {line}
+            </h2>
+        </div>
+        '''
 
-html += "</html>"
+html += """
+</body>
+</html>
+"""
 
 with open("page.html", "w") as file:
     file.write(html)
-  
 
-
-
+print("page.html generated successfully.")
