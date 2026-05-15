@@ -37,7 +37,7 @@ html += """
 </html>
 """
 
-with open("page.html", "w") as file:
+with open("index.html", "w") as file:
     file.write(html)
 
-print("page.html generated successfully.")
+print("index.html generated successfully.")
