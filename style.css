@@ -77,10 +77,14 @@ h2:hover {
     gap: 10px;
 
     margin-bottom: 20px;
+
+    width: 100%;
 }
 
 input {
     flex: 1;
+
+    min-width: 0;
 
     padding: 14px;
 
@@ -133,4 +137,24 @@ button:hover {
     border: 2px solid #1a1a1a;
 
     transform: scale(1.01);
+}
+
+@media (max-width: 600px) {
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+    }
+
+    body {
+        padding: 25px 15px;
+    }
+
 }
