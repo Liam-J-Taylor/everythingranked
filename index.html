@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>Everything Ranked</title>
@@ -12,76 +13,217 @@
 
     <h1>Everything Ranked</h1>
 
+    <p class="overview">
+        This website exists for me to subjectively rank everything.
+        Everyday I will update the list with 10 new entries.
+        Enjoy!
+    </p>
 
-        <div class="list-item">
+    <div class="search-container">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search rankings..."
+        >
+
+        <button onclick="searchItem()">
+            Search
+        </button>
+    </div>
+
+    <p id="searchResult"></p>
+
+
+        <div class="list-item" id="mario-kart-wii">
             <h2>
                 <span class="rank-number">1.</span>
                 Mario Kart Wii
             </h2>
         </div>
         
-        <div class="list-item">
+        <div class="list-item" id="water-bottle">
             <h2>
                 <span class="rank-number">2.</span>
                 Water Bottle
             </h2>
         </div>
         
-        <div class="list-item">
+        <div class="list-item" id="printing-press">
             <h2>
                 <span class="rank-number">3.</span>
+                Printing Press
+            </h2>
+        </div>
+        
+        <div class="list-item" id="power-outlets">
+            <h2>
+                <span class="rank-number">4.</span>
+                Power Outlets
+            </h2>
+        </div>
+        
+        <div class="list-item" id="bicycles">
+            <h2>
+                <span class="rank-number">5.</span>
+                Bicycles
+            </h2>
+        </div>
+        
+        <div class="list-item" id="ps4-controller">
+            <h2>
+                <span class="rank-number">6.</span>
+                PS4 Controller
+            </h2>
+        </div>
+        
+        <div class="list-item" id="doorknobs">
+            <h2>
+                <span class="rank-number">7.</span>
                 Doorknobs
             </h2>
         </div>
         
-        <div class="list-item">
+        <div class="list-item" id="toastie-press">
             <h2>
-                <span class="rank-number">4.</span>
+                <span class="rank-number">8.</span>
                 Toastie Press
             </h2>
         </div>
         
-        <div class="list-item">
+        <div class="list-item" id="google-calendar">
             <h2>
-                <span class="rank-number">5.</span>
+                <span class="rank-number">9.</span>
                 Google Calendar
             </h2>
         </div>
         
-        <div class="list-item">
+        <div class="list-item" id="tracksuit-pants">
             <h2>
-                <span class="rank-number">6.</span>
+                <span class="rank-number">10.</span>
                 Tracksuit Pants
             </h2>
         </div>
         
-        <div class="list-item">
+        <div class="list-item" id="youtube-shorts">
             <h2>
-                <span class="rank-number">7.</span>
+                <span class="rank-number">11.</span>
+                Youtube Shorts
+            </h2>
+        </div>
+        
+        <div class="list-item" id="skim-milk">
+            <h2>
+                <span class="rank-number">12.</span>
+                Skim Milk
+            </h2>
+        </div>
+        
+        <div class="list-item" id="energizer-aa-batteries">
+            <h2>
+                <span class="rank-number">13.</span>
+                Energizer AA Batteries
+            </h2>
+        </div>
+        
+        <div class="list-item" id="printers">
+            <h2>
+                <span class="rank-number">14.</span>
+                Printers
+            </h2>
+        </div>
+        
+        <div class="list-item" id="chopsticks">
+            <h2>
+                <span class="rank-number">15.</span>
                 Chopsticks
             </h2>
         </div>
         
-        <div class="list-item">
+        <div class="list-item" id="orange-coloured-pencil">
             <h2>
-                <span class="rank-number">8.</span>
+                <span class="rank-number">16.</span>
                 Orange Coloured Pencil
             </h2>
         </div>
         
-        <div class="list-item">
+        <div class="list-item" id="oboe">
             <h2>
-                <span class="rank-number">9.</span>
+                <span class="rank-number">17.</span>
                 Oboe
             </h2>
         </div>
         
-        <div class="list-item">
+        <div class="list-item" id="browser-cookies-pop-up-notifications">
             <h2>
-                <span class="rank-number">10.</span>
+                <span class="rank-number">18.</span>
+                Browser Cookies Pop-up Notifications
+            </h2>
+        </div>
+        
+        <div class="list-item" id="lynx-africa-deodorant">
+            <h2>
+                <span class="rank-number">19.</span>
+                LYNX Africa Deodorant
+            </h2>
+        </div>
+        
+        <div class="list-item" id="1-ply-toilet-paper">
+            <h2>
+                <span class="rank-number">20.</span>
                 1 Ply Toilet Paper
             </h2>
         </div>
         
+
+<script>
+
+function searchItem() {
+
+    const input = document
+        .getElementById("searchInput")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const resultText = document.getElementById("searchResult");
+
+    const items = document.querySelectorAll(".list-item");
+
+    let found = false;
+
+    items.forEach(item => {
+        item.classList.remove("highlighted");
+    });
+
+    items.forEach(item => {
+
+        const text = item.innerText.toLowerCase();
+
+        if (text.includes(input)) {
+
+            found = true;
+
+            item.classList.add("highlighted");
+
+            item.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+            resultText.innerText = "";
+
+        }
+
+    });
+
+    if (!found) {
+
+        resultText.innerText = "This item hasn't been added yet.";
+    }
+
+}
+
+</script>
+
 </body>
 </html>
