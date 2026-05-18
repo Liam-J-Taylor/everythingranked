@@ -14,7 +14,7 @@ html = """
     <h1>Everything Ranked</h1>
 
     <p class="overview">
-        This website exists for me to subjectively rank everything.
+        This website exists for me to subjectively (objectively) rank everything.
         Everyday I will update the list with 10 new entries.
         Enjoy!
     </p>
